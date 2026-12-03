@@ -8,7 +8,6 @@ class ProductRemoteDataSource {
 
   ProductRemoteDataSource(this.apiClient);
 
-
   // Product Response
   Future<ProductResponse> getProducts({
     int limit = ApiConstants.pageSize,
@@ -20,7 +19,6 @@ class ProductRemoteDataSource {
 
     return ProductResponse.fromJson(response);
   }
-
 
   // Product Details
   Future<ProductModel> getProductById(int id) async {

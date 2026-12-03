@@ -1,5 +1,5 @@
-
 import 'package:equatable/equatable.dart';
+
 import 'product_model.dart';
 
 class ProductResponse extends Equatable {
@@ -19,10 +19,8 @@ class ProductResponse extends Equatable {
     return ProductResponse(
       products: (json['products'] as List<dynamic>? ?? [])
           .map(
-            (product) => ProductModel.fromJson(
-          product as Map<String, dynamic>,
-        ),
-      )
+            (product) => ProductModel.fromJson(product as Map<String, dynamic>),
+          )
           .toList(),
       total: (json['total'] as num?)?.toInt() ?? 0,
       skip: (json['skip'] as num?)?.toInt() ?? 0,
@@ -31,10 +29,5 @@ class ProductResponse extends Equatable {
   }
 
   @override
-  List<Object?> get props => [
-    products,
-    total,
-    skip,
-    limit,
-  ];
+  List<Object?> get props => [products, total, skip, limit];
 }

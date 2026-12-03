@@ -1,4 +1,3 @@
-
 import 'package:equatable/equatable.dart';
 
 class ProductModel extends Equatable {
@@ -54,30 +53,25 @@ class ProductModel extends Equatable {
       category: json['category'] as String? ?? '',
       price: (json['price'] as num?)?.toDouble() ?? 0.0,
       discountPercentage:
-      (json['discountPercentage'] as num?)?.toDouble() ?? 0.0,
+          (json['discountPercentage'] as num?)?.toDouble() ?? 0.0,
       rating: (json['rating'] as num?)?.toDouble() ?? 0.0,
       stock: (json['stock'] as num?)?.toInt() ?? 0,
       tags: List<String>.from(json['tags'] ?? []),
       brand: json['brand'] as String?,
       sku: json['sku'] as String? ?? '',
       weight: (json['weight'] as num?)?.toDouble() ?? 0.0,
-      warrantyInformation:
-      json['warrantyInformation'] as String? ?? '',
-      shippingInformation:
-      json['shippingInformation'] as String? ?? '',
-      availabilityStatus:
-      json['availabilityStatus'] as String? ?? '',
+      warrantyInformation: json['warrantyInformation'] as String? ?? '',
+      shippingInformation: json['shippingInformation'] as String? ?? '',
+      availabilityStatus: json['availabilityStatus'] as String? ?? '',
       images: List<String>.from(json['images'] ?? []),
       thumbnail: json['thumbnail'] as String? ?? '',
       returnPolicy: json['returnPolicy'] as String? ?? '',
       minimumOrderQuantity:
-      (json['minimumOrderQuantity'] as num?)?.toInt() ?? 1,
+          (json['minimumOrderQuantity'] as num?)?.toInt() ?? 1,
       reviews: (json['reviews'] as List<dynamic>? ?? [])
           .map(
-            (review) => ProductReview.fromJson(
-          review as Map<String, dynamic>,
-        ),
-      )
+            (review) => ProductReview.fromJson(review as Map<String, dynamic>),
+          )
           .toList(),
     );
   }
