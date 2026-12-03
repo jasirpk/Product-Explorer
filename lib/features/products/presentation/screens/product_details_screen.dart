@@ -210,10 +210,137 @@ class _ProductDetailsContent extends StatelessWidget {
                 return Chip(label: Text(tag));
               }).toList(),
             ),
+            if (product.reviews.isNotEmpty) ...[
+              const SizedBox(height: 24),
+              _ProductReviewsSection(reviews: product.reviews),
+            ],
           ],
         ],
       ),
     );
+  }
+}
+
+class _ProductReviewsSection extends StatelessWidget {
+  final List<ProductReview> reviews;
+
+  const _ProductReviewsSection({required this.reviews});
+
+  @override
+  Widget build(BuildContext context) {
+    final averageRating =
+        reviews.fold<double>(0, (sum, review) => sum + review.rating) /
+        reviews.length;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Customer Reviews',
+          style: Theme.of(context).textTheme.titleLarge
+              ?.copyWith(fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(height: 16),
+
+        Row(
+          children: [
+            Text(
+              averageRating.toStringAsFixed(1),
+              style: Theme.of(context).textTheme.headlineMedium
+                  ?.copyWith(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(width: 10),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: List.generate(
+                    5,
+                    (index) => Icon(
+                      index < averageRating.round()
+                          ? Icons.star
+                          : Icons.star_border,
+                      color: Colors.amber,
+                      size: 18,
+                    ),
+                  ),
+                ),
+                Text(
+                  '${reviews.length} reviews',
+                  style: TextStyle(color: Colors.grey.shade600),
+                ),
+              ],
+            ),
+          ],
+        ),
+
+        const SizedBox(height: 16),
+
+        ...reviews.map((review) {
+          return Card(
+            elevation: 0,
+            margin: const EdgeInsets.only(bottom: 12),
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      CircleAvatar(
+                        radius: 18,
+                        child: Text(
+                          review.reviewerName.isNotEmpty
+                              ? review.reviewerName[0].toUpperCase()
+                              : '?',
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          review.reviewerName,
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                      Text(
+                        _formatReviewDate(review.date),
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Colors.grey.shade600,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: List.generate(
+                      5,
+                      (index) => Icon(
+                        index < review.rating ? Icons.star : Icons.star_border,
+                        color: Colors.amber,
+                        size: 17,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(review.comment),
+                ],
+              ),
+            ),
+          );
+        }),
+      ],
+    );
+  }
+
+  String _formatReviewDate(String date) {
+    final parsedDate = DateTime.tryParse(date);
+
+    if (parsedDate == null) return date;
+
+    return '${parsedDate.day.toString().padLeft(2, '0')}/'
+        '${parsedDate.month.toString().padLeft(2, '0')}/'
+        '${parsedDate.year}';
   }
 }
 

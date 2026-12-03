@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:product_explorer/features/products/presentation/cubit/product_cubit.dart';
@@ -83,7 +84,13 @@ class _ProductListScreenState extends State<ProductListScreen> {
                   }
 
                   if (state is ProductSuccess) {
-                    return _buildProductGrid(state);
+                    return Column(
+                      children: [
+                        _buildCategoryChips(state),
+                        const SizedBox(height: 12),
+                        Expanded(child: _buildProductGrid(state)),
+                      ],
+                    );
                   }
 
                   return const SizedBox.shrink();
@@ -257,5 +264,108 @@ class _ProductListScreenState extends State<ProductListScreen> {
         ],
       ),
     );
+  }
+
+  Widget _buildCategoryChips(ProductSuccess state) {
+    final categories = ['All', ...state.categories];
+
+    return SizedBox(
+      height: 105,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        itemCount: categories.length,
+        separatorBuilder: (_, _) => const SizedBox(width: 12),
+        itemBuilder: (context, index) {
+          final category = categories[index];
+          final isAll = category == 'All';
+          final isSelected = isAll
+              ? state.selectedCategory == null
+              : state.selectedCategory == category;
+
+          return GestureDetector(
+            onTap: () {
+              context.read<ProductCubit>().selectCategory(
+                isAll ? null : category,
+              );
+            },
+            child: SizedBox(
+              width: 68,
+              child: Column(
+                children: [
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    width: 62,
+                    height: 62,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: isSelected
+                          ? Theme.of(context).colorScheme.primaryContainer
+                          : Theme.of(context)
+                                .colorScheme
+                                .surfaceContainerHighest,
+                      border: Border.all(
+                        color: isSelected
+                            ? Theme.of(context).colorScheme.primary
+                            : Theme.of(context).colorScheme.outlineVariant,
+                        width: isSelected ? 2 : 1,
+                      ),
+                    ),
+                    child: ClipOval(
+                      child: category == 'All'
+                          ? const Icon(Icons.grid_view_rounded, size: 27)
+                          : state.categoryImages[category] != null
+                          ? CachedNetworkImage(
+                              imageUrl: state.categoryImages[category]!,
+                              width: 62,
+                              height: 62,
+                              fit: BoxFit.cover,
+                              placeholder: (_, _) => const Center(
+                                child: SizedBox(
+                                  width: 18,
+                                  height: 18,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                ),
+                              ),
+                              errorWidget: (_, _, _) =>
+                                  const Icon(Icons.category_outlined),
+                            )
+                          : const Icon(Icons.category_outlined),
+                    ),
+                  ),
+                  const SizedBox(height: 7),
+                  Text(
+                    _categoryLabel(category),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: isSelected
+                          ? FontWeight.w700
+                          : FontWeight.w500,
+                      color: isSelected
+                          ? Theme.of(context).colorScheme.primary
+                          : Theme.of(context).colorScheme.onSurface,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  String _categoryLabel(String category) {
+    if (category == 'All') return category;
+
+    return category
+        .split('-')
+        .where((word) => word.isNotEmpty)
+        .map((word) => '${word[0].toUpperCase()}${word.substring(1)}')
+        .join(' ');
   }
 }

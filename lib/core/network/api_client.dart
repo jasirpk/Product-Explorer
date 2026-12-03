@@ -55,6 +55,35 @@ class ApiClient {
     }
   }
 
+  Future<List<dynamic>> getList(String endPoint) async {
+    final url = Uri.parse('${ApiConstants.baseUrl}$endPoint');
+
+    try {
+      final response = await _clint
+          .get(url)
+          .timeout(const Duration(seconds: 15));
+
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+
+        if (decoded is List<dynamic>) {
+          return decoded;
+        }
+        throw const ApiException('Invalid Api response format');
+      }
+      throw ApiException(
+        'Request failed with status ${response.statusCode}',
+        statusCode: response.statusCode,
+      );
+    } on ApiException {
+      rethrow;
+    } on FormatException {
+      throw const ApiException("Invalid JSON response");
+    } on http.ClientException {
+      throw const ApiException('Unable to connect to the server');
+    }
+  }
+
   void close() {
     _clint.close();
   }

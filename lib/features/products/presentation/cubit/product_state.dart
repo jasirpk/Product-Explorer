@@ -25,6 +25,7 @@ class ProductSuccess extends ProductState {
   final String? paginationError;
   final List<String> categories;
   final String? selectedCategory;
+  final Map<String, String> categoryImages;
 
   const ProductSuccess({
     required this.products,
@@ -35,6 +36,7 @@ class ProductSuccess extends ProductState {
     this.paginationError,
     this.categories = const [],
     this.selectedCategory,
+    this.categoryImages = const {},
   });
 
   @override
@@ -47,6 +49,7 @@ class ProductSuccess extends ProductState {
     paginationError,
     categories,
     selectedCategory,
+    categoryImages,
   ];
 }
 

@@ -39,11 +39,9 @@ class ProductRemoteDataSource {
   }
 
   Future<List<String>> getCategories() async {
-    final response = await apiClient.get('/products/category-list');
+    final response = await apiClient.getList('/products/category-list');
 
-    return (response['categories'] as List<dynamic>)
-        .map((category) => category.toString())
-        .toList();
+    return response.map((category) => category.toString()).toList();
   }
 
   Future<ProductResponse> getProductsByCategory(
@@ -53,7 +51,7 @@ class ProductRemoteDataSource {
   }) async {
     final encodedCategory = Uri.encodeComponent(category);
     final response = await apiClient.get(
-      'products/category/$encodedCategory?limit=$limit&skip=$skip',
+      '/products/category/$encodedCategory?limit=$limit&skip=$skip',
     );
     return ProductResponse.fromJson(response);
   }
