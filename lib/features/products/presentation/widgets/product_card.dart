@@ -2,7 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:product_explorer/features/products/data/models/product_model.dart';
 
-
 class ProductCard extends StatelessWidget {
   final ProductModel product;
   final VoidCallback onTap;

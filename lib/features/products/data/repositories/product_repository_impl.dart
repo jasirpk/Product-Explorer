@@ -21,4 +21,22 @@ class ProductRepositoryImpl implements ProductRepository {
   Future<List<ProductModel>> searchProducts(String query) {
     return _remoteDataSource.searchProducts(query);
   }
+
+  @override
+  Future<List<String>> getCategories() {
+    return _remoteDataSource.getCategories();
+  }
+
+  @override
+  Future<ProductResponse> getProductsByCategory(
+    String category, {
+    int limit = 20,
+    int skip = 0,
+  }) {
+    return _remoteDataSource.getProductsByCategory(
+      category,
+      limit: limit,
+      skip: skip,
+    );
+  }
 }

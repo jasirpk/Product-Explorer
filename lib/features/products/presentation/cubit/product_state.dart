@@ -23,6 +23,8 @@ class ProductSuccess extends ProductState {
   final bool isLoadingMore;
   final bool hasReachedMax;
   final String? paginationError;
+  final List<String> categories;
+  final String? selectedCategory;
 
   const ProductSuccess({
     required this.products,
@@ -31,6 +33,8 @@ class ProductSuccess extends ProductState {
     this.isLoadingMore = false,
     this.hasReachedMax = false,
     this.paginationError,
+    this.categories = const [],
+    this.selectedCategory,
   });
 
   @override
@@ -41,6 +45,8 @@ class ProductSuccess extends ProductState {
     isLoadingMore,
     hasReachedMax,
     paginationError,
+    categories,
+    selectedCategory,
   ];
 }
 

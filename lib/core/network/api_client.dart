@@ -22,7 +22,7 @@ class ApiClient {
   Future<Map<String, dynamic>> get(String endpoint) async {
     final url = Uri.parse('${ApiConstants.baseUrl}$endpoint');
 
-    if(kDebugMode){
+    if (kDebugMode) {
       debugPrint(url.toString());
     }
 

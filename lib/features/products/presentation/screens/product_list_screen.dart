@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:product_explorer/features/products/presentation/cubit/product_cubit.dart';
 import 'package:product_explorer/features/products/presentation/cubit/product_state.dart';
+import 'package:product_explorer/features/products/presentation/screens/product_details_screen.dart';
 import 'package:product_explorer/features/products/presentation/widgets/product_card.dart';
 import 'package:product_explorer/features/products/presentation/widgets/product_status_view.dart';
 
@@ -201,10 +202,11 @@ class _ProductListScreenState extends State<ProductListScreen> {
                 return ProductCard(
                   product: product,
                   onTap: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text('Selected: ${product.title}'),
-                        duration: const Duration(seconds: 1),
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(
+                        builder: (context) =>
+                            ProductDetailsScreen(productId: product.id),
                       ),
                     );
                   },

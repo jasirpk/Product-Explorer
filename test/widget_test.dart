@@ -11,9 +11,7 @@ void main() {
     expect(find.byType(MaterialApp), findsOneWidget);
 
     // Verify the application title.
-    final app = tester.widget<MaterialApp>(
-      find.byType(MaterialApp),
-    );
+    final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
 
     expect(app.title, 'Product Explorer');
 
