@@ -39,6 +39,11 @@ class ProductCubit extends Cubit<ProductState> {
   Future<void> retry() async {
     await loadProducts();
   }
+
+  Future<void> retryPagination() async {
+    await loadMore();
+  }
+
   // Load next page
 
   Future<void> loadMore() async {

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:product_explorer/core/constants/api_constants.dart';
 
@@ -20,6 +21,10 @@ class ApiClient {
 
   Future<Map<String, dynamic>> get(String endpoint) async {
     final url = Uri.parse('${ApiConstants.baseUrl}$endpoint');
+
+    if(kDebugMode){
+      debugPrint(url.toString());
+    }
 
     try {
       final response = await _clint

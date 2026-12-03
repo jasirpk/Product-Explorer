@@ -14,7 +14,7 @@ class ProductRemoteDataSource {
     int skip = 0,
   }) async {
     final response = await apiClient.get(
-      '${ApiConstants.products}?limit=$limit$skip=$skip',
+      '${ApiConstants.products}?limit=$limit&skip=$skip',
     );
 
     return ProductResponse.fromJson(response);
