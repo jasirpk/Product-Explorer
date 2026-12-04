@@ -70,7 +70,7 @@ class ProductModel extends Equatable {
           (json['minimumOrderQuantity'] as num?)?.toInt() ?? 1,
       reviews: (json['reviews'] as List<dynamic>? ?? [])
           .map(
-            (review) => ProductReview.fromJson(review as Map<String, dynamic>),
+            (review) => ProductReview.fromJson(Map<String, dynamic>.from(review as Map),),
           )
           .toList(),
     );
